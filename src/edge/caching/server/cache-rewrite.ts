@@ -20,7 +20,8 @@ export class CacheRewrite {
 
     private shouldSkip(skipFn?: Options['skip']) {
         const isApi = this.request.parsedUrl.pathname.startsWith('/api/');
-        const skip = isApi || Boolean(skipFn?.(this.request));
+        const isStatic = this.request.parsedUrl.pathname.startsWith('/_next/');
+        const skip = isApi ||isStatic || Boolean(skipFn?.(this.request));
         this.skip = skip;
 
         return skip;

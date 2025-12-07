@@ -1,15 +1,16 @@
 import { Suspense } from 'react'
 import {Button, Server, Slow} from '@/components/main'
-import {serverContext} from "@/utils";
 import { home } from '@/app/css'
+import {connection} from "next/server";
+import {serverContext} from "@/utils";
 
 
 interface  Props {
     params: Promise<{cacheKey: string}>
 }
-export default function HomePage({ params }: Props) {
+export default async function({ params }: Props) {
     return (
-        <Suspense fallback={<p>Loading home...</p>}   >
+        <Suspense>
             <Home params={params} />
         </Suspense>
     );
@@ -17,7 +18,8 @@ export default function HomePage({ params }: Props) {
 
 
 
-async function Home({ params}: Props) {
+async function Home({params}: Props) {
+    await connection()
     serverContext('cacheKey', (await params).cacheKey);
 
     return (

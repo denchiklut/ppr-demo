@@ -1,8 +1,8 @@
-import type{  ReactNode } from 'react'
+import {ReactNode, Suspense} from 'react'
 
 interface Props {
     children: ReactNode;
 }
-export default function RootLayout({children}: Props) {
-    return children;
+export default async function RootLayout({children}: Props) {
+    return <Suspense>{children}</Suspense>;
 }

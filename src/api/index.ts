@@ -1,4 +1,4 @@
-import { unstable_cacheLife as cacheLife, unstable_cacheTag as cacheTag } from 'next/cache'
+import { cacheLife, cacheTag } from 'next/cache'
 
 type DataResponse = { ms: number; random: number }
 
@@ -16,7 +16,7 @@ export async function fetchFooterData() {
     'use cache'
     const data = await fetch('http://localhost:3005?ms=5000').then(res => res.json());
     cacheLife({expire: 300, stale: 0})
-    cacheTag('footer')
+    cacheTag('footer', 'max')
 
     return data as Promise<DataResponse>
 }
