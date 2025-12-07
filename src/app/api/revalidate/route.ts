@@ -3,7 +3,7 @@ import { revalidateTag } from 'next/cache'
 
 export async function GET(request: Request) {
     const tag = new URL(request.url).searchParams.get('tag') ?? '';
-    revalidateTag(tag)
+    revalidateTag(tag, '')
 
     return NextResponse.json({purgedTag: tag})
 }
